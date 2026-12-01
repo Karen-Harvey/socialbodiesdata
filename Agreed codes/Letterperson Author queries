@@ -1,3 +1,15 @@
+-- To find people discussing other people's 'hurried' generalized state (with name of lp):
+select l.id, l.title, p.first_name, p.last_name, l.transcription_plain 
+from researchdata_letter l 
+left join researchdata_letterperson lp on l.id = lp.letter_id 
+left join researchdata_person p on lp.person_id = p.id 
+left JOIN researchdata_letterperson_condition_generalized_state lpgs on lp.id = lpgs.letterperson_id   
+LEFT JOIN researchdata_slgeneric gengs ON lpgs.slletterpersonconditiongeneralizedstate_id = gengs.id 
+where lp.person_letter_relationship_id is not 278
+and lp.person_id is not null
+and gengs.name is 'hurried'
+order by l.sent_date_year 
+
 __ To find women discussing their own stomach:
 select l.id,title, l.transcription_plain 
 from researchdata_letter l 
