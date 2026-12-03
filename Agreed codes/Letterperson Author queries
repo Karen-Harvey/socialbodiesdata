@@ -1,3 +1,5 @@
+
+
 -- To find people discussing other people's 'hurried' generalized state (with name of lp):
 select l.id, l.title, p.first_name, p.last_name, l.transcription_plain 
 from researchdata_letter l 
