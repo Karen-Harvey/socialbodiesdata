@@ -34,7 +34,7 @@ left JOIN researchdata_letterperson_body_part lpbp on lp.id = lpbp.letterperson_
 LEFT JOIN researchdata_slgeneric genss ON lpbp.slletterpersonbodypart_id = genss.id 
 where lp.person_letter_relationship_id is not 278
 and lp.person_id is not null
-and p.gender_id is 2
+--and p.gender_id is 2
 and genss.name is 'stomach'
 order by l.sent_date_year 
 
